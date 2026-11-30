@@ -1,0 +1,10 @@
+# compilado
+bin/
+*.class
+
+# ficheiro de dados de cada pessoa (nao partilhar)
+musicas.dat
+
+# sistema
+.DS_Store
+Thumbs.db
