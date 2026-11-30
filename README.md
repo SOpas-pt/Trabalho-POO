@@ -1,78 +1,86 @@
 # Trabalho Prático POO 2026/2027 — As minhas músicas
 
-Grupo **G99** · UBI · Entrega até **8 de dezembro, 24h** (ZIP no Moodle, com o nome `G99`).
+Grupo **G99** · UBI · Entrega até **8 de dezembro, 24h** (ZIP no Moodle, chamado `G99`) · Defesa na 1.ª semana de janeiro.
 
-Aplicação *standalone* para gerir uma coleção de músicas (CD, vinil e digitais):
-categorias, localização, empréstimos a amigos, aquisições e desaparecimentos.
-Os dados ficam gravados em `musicas.dat` (`File` + `ObjectStreams`) e as datas usam `LocalDate`.
+Aplicação *standalone* para gerir uma coleção de músicas: o que temos, características, localização,
+categorias, empréstimos a amigos, aquisições e desaparecimentos.
 
-## Estrutura (`src/musicas`)
+## Requisitos do enunciado (checklist)
 
-| Ficheiro | O que é |
-|---|---|
-| `Musica` (abstrata), `MusicaCD`, `MusicaVinil`, `MusicaDigital` | Hierarquia de músicas (herança) |
-| `Categoria`, `Pessoa`, `Emprestimo` | Classes do modelo |
-| `GestorEmprestimos` | Pessoas e empréstimos (emprestar, devolver, atrasados) |
-| `Colecao` | **Contentor de tudo** (músicas, categorias, gestor). É o objeto que se grava no ficheiro |
-| `Ficheiros` | `guardar` / `carregar` a `Colecao` |
-| `*Exception` | Exceções próprias (música inexistente, já emprestada, data inválida, ...) |
-| `MainTexto` | Menu em texto (plano B, vale até 4.0) |
-| `MainFX`, `Home.fxml`, `Formulario.fxml`, `*Controller` | Interface gráfica JavaFX |
+- [ ] Persistência com objetos `File` e `ObjectStreams`
+- [ ] Datas com `LocalDate`
+- [ ] Conhecer os itens, as suas características e a localização
+- [ ] Classificar em categorias e pesquisar / visualizar
+- [ ] Gerir empréstimos a amigos
+- [ ] Registar aquisições e desaparecimentos
+- [ ] Interface gráfica JavaFX + Scene Builder (só texto = máx. 4.0)
+- [ ] Comentário com os nomes de **todos** os elementos no início do ficheiro com o `main`
+- [ ] Todos os elementos com o trabalho a funcionar no seu portátil
 
-**Regra importante:** `Colecao`, `GestorEmprestimos` e as classes do modelo **nunca** leem do teclado nem escrevem no ecrã.
-Recebem os dados por parâmetro e devolvem o resultado. Assim servem o menu de texto **e** a interface gráfica.
+## Proposta de classes (pacote `musicas`)
+
+| Classe | O que guarda / faz | Matéria |
+|---|---|---|
+| `Musica` (abstrata) | id, título, artista, álbum, duração, data de aquisição (`LocalDate`), localização, categoria, desaparecida | T05, T08 |
+| `MusicaCD`, `MusicaVinil`, `MusicaDigital` | o que depende do formato (editora, rpm, formato do ficheiro, ...) | T05, T06, FP9 |
+| `Categoria` | nome | FP8 |
+| `Pessoa` | nome, contacto (a quem se empresta) | FP11 ex. 8 |
+| `Emprestimo` | música, pessoa, data do empréstimo, data prevista, data de devolução | FP11 ex. 9 |
+| `GestorEmprestimos` | listas de pessoas e empréstimos; emprestar, devolver, atrasados | FP7, FP8 |
+| `Colecao` | **contentor de tudo** (músicas, categorias, gestor); é o objeto que se grava no ficheiro | T09, FP11 |
+| `Ficheiros` | guardar / carregar a `Colecao` | T09, FP11 |
+| `...Exception` | exceções próprias (música inexistente, já emprestada, data inválida, ...) | T07, FP10 |
+| `MainTexto` | menu em texto (plano B) | FP11 (`GerirLivros`) |
+| `MainFX`, `*.fxml`, `*Controller` | interface gráfica | **explorar** |
+
+Todas as classes do modelo implementam `Serializable`, com `toString`, `equals` e `clone` (FP8, FP9, FP11).
+
+**Regra de ouro:** as classes do modelo e a `Colecao` **nunca** leem do teclado nem escrevem no ecrã.
+Recebem os dados por parâmetro e devolvem o resultado. Assim o menu de texto e a interface gráfica usam a mesma lógica
+(ao contrário do `FuncLivros` da FP11, que lê com `Ler` dentro do método).
 
 ## Divisão do trabalho
 
-| Elemento | Ficheiros |
+| Elemento | Parte |
 |---|---|
 | 1 | `Musica`, `MusicaCD`, `MusicaVinil`, `MusicaDigital`, `Categoria` |
 | 2 | `Pessoa`, `Emprestimo`, `GestorEmprestimos`, exceções |
 | 3 | `Colecao`, `Ficheiros`, `MainTexto` |
-| 4 | `MainFX`, `*.fxml`, `*Controller` (interface gráfica) |
+| 4 | Interface gráfica JavaFX (`MainFX`, `*.fxml`, `*Controller`) |
 
-Cada um mexe só nos seus ficheiros. Se precisares de um método novo noutro ficheiro, pede a quem o tem.
+Cada um mexe só nos seus ficheiros. Se precisares de um método noutro ficheiro, pede a quem o tem.
+**Todos** têm de perceber o código de todos: na defesa avalia-se o que cada um consegue alterar e acrescentar.
 
-## O que já está feito
-- Modelo completo (construtores, getters/setters, `toString`, `equals`, `clone`).
-- Adicionar / remover / pesquisar músicas, categorias, empréstimos, devoluções, atrasos, desaparecimentos.
-- Gravar e ler tudo do ficheiro (as referências entre objetos mantêm-se).
-- Menu de texto completo.
-- JavaFX: janela com tabela, pesquisa, adicionar (formulário), eliminar e registar desaparecimento.
+## Ordem de trabalho
 
-## O que falta fazer (ideias)
-- [ ] **Editar** uma música / pessoa.
-- [ ] **Ecrã de empréstimos** na interface gráfica: emprestar, devolver, listar em curso e atrasados (a lógica já existe em `Colecao`/`GestorEmprestimos`).
-- [ ] Filtrar por categoria / formato e ordenar na tabela.
-- [ ] Estatísticas (total de músicas, duração total, por categoria).
-- [ ] Gestão de categorias e de pessoas.
-- [ ] Preencher os nomes do grupo no comentário de `MainTexto` e `MainFX`.
+1. **30 nov – 1 dez:** decidir em grupo os atributos e as **assinaturas dos métodos públicos** de `Colecao` e `GestorEmprestimos` (o elemento 4 precisa delas). Instalar JavaFX e Scene Builder em todos os portáteis.
+2. **2 – 4 dez:** cada um faz a sua parte e testa-a com um `main` de teste.
+3. **5 – 6 dez:** juntar tudo; ligar a interface gráfica à `Colecao`.
+4. **7 dez:** testes, correções, nomes no comentário do `main`, ZIP `G99`.
+5. **8 dez:** submeter no Moodle antes das 24h.
 
 ## Abrir no Eclipse
 
-1. `git clone` do repositório (ou descarregar o ZIP) para uma pasta.
-2. **File → New → Java Project** → desmarcar *Use default location* → escolher a pasta do projeto.
-   **Desmarcar** *Create module-info.java*. Confirmar que `src` é a pasta de código.
-3. **Project → Properties → Resource → Text file encoding → UTF-8** (o código tem acentos).
+1. `git clone` do repositório.
+2. **File → New → Java Project** → desmarcar *Use default location* → escolher a pasta clonada.
+   **Desmarcar** *Create module-info.java*. `src` é a pasta de código.
+3. **Project → Properties → Resource → Text file encoding → UTF-8**.
 4. **JavaFX** (uma vez por computador):
-   - Descarregar o *JavaFX SDK* e o *Scene Builder* (Gluon).
-   - **Window → Preferences → Java → Build Path → User Libraries → New** → nome **`JavaFX`** → *Add External JARs* → todos os `.jar` da pasta `lib` do SDK.
+   - **Window → Preferences → Java → Build Path → User Libraries → New** → nome `JavaFX` → *Add External JARs* → todos os `.jar` da pasta `lib` do JavaFX SDK.
    - No projeto: **Build Path → Add Libraries → User Library → JavaFX**.
-5. **Executar o menu de texto:** botão direito em `MainTexto.java` → *Run As → Java Application*.
-6. **Executar a interface gráfica:** botão direito em `MainFX.java` → *Run As → Run Configurations → Arguments → VM arguments*:
-   ```
-   --module-path "C:\caminho\para\javafx-sdk\lib" --add-modules javafx.controls,javafx.fxml
-   ```
-7. Os `.fxml` abrem-se no **Scene Builder** (aplicação à parte). Têm de ficar na mesma pasta que os controllers (`src/musicas`).
-
-Os avisos amarelos sobre `serialVersionUID` podem ser ignorados.
+   - Em **Run Configurations → Arguments → VM arguments** da classe `MainFX`:
+     ```
+     --module-path "C:\caminho\para\javafx-sdk\lib" --add-modules javafx.controls,javafx.fxml
+     ```
+5. Os `.fxml` abrem-se no **Scene Builder** e ficam na mesma pasta que os controllers.
 
 ## Trabalhar em grupo (git)
+
 - `git pull` **antes** de começar a trabalhar.
 - Uma branch por pessoa (`git checkout -b nome`); juntar à `main` quando a parte funcionar.
-- Não fazer *commit* de `bin/` nem de `musicas.dat` (já estão no `.gitignore`).
+- Não fazer *commit* de `bin/` nem de ficheiros de dados (`.gitignore`).
 
-## Entrega
-- ZIP com o código fonte, chamado `G99`.
-- Nomes de todos os elementos no comentário inicial do ficheiro com o `main`.
-- Na defesa, todos levam o trabalho a funcionar no seu computador.
+## Funcionalidades extra (ideias, o grupo decide)
+
+Editar músicas e pessoas · filtrar por categoria e formato · ordenar · estatísticas (total, duração, por categoria) ·
+histórico de empréstimos de uma música · empréstimos atrasados · gestão de categorias.
