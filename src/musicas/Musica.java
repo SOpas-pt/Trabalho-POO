@@ -5,10 +5,10 @@ import java.time.LocalDate;
 
 /**
  * Uma musica da colecao. Serializable para poder ser gravada em ficheiro
- * (ObjectOutputStream). As subclasses MusicaCD e MusicaDigital acrescentam
- * o que depende do formato.
+ * (ObjectOutputStream). Classe abstrata: so existem musicas de um formato
+ * concreto (MusicaCD ou MusicaDigital), que acrescentam o que depende do formato.
  */
-public class Musica implements Serializable {
+public abstract class Musica implements Serializable {
 
     // variaveis de instancia
     private String titulo;
@@ -120,10 +120,11 @@ public class Musica implements Serializable {
         this.desaparecida = desaparecida;
     }
 
-    // formato da musica; as subclasses redefinem este metodo
-    public String getFormato() {
-        return "Musica";
-    }
+    // formato da musica; cada subclasse diz qual e o seu
+    public abstract String getFormato();
+
+    // cada subclasse sabe fazer a sua copia
+    public abstract Object clone();
 
     // estado atual da musica (usado na interface grafica)
     public String getEstado() {
@@ -173,13 +174,5 @@ public class Musica implements Serializable {
                     && this.album.equals(m.album);
         }
         return iguais;
-    }
-
-    public Object clone() {
-        Musica copia = new Musica(this.titulo, this.artista, this.album, this.duracao,
-                this.categoria, this.localizacao, this.dataAquisicao);
-        copia.emprestada = this.emprestada;
-        copia.desaparecida = this.desaparecida;
-        return copia;
     }
 }

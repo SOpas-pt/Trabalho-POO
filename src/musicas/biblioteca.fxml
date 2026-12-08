@@ -74,12 +74,13 @@
 
             <TableView fx:id="tabela" prefHeight="400.0" prefWidth="700.0" VBox.vgrow="ALWAYS">
                 <columns>
-                    <TableColumn fx:id="colTitulo" prefWidth="200.0" text="Música" />
-                    <TableColumn fx:id="colArtista" prefWidth="140.0" text="Artista" />
-                    <TableColumn fx:id="colAlbum" prefWidth="130.0" text="Álbum" />
+                    <TableColumn fx:id="colTitulo" prefWidth="170.0" text="Música" />
+                    <TableColumn fx:id="colArtista" prefWidth="120.0" text="Artista" />
+                    <TableColumn fx:id="colAlbum" prefWidth="110.0" text="Álbum" />
                     <TableColumn fx:id="colDuracao" prefWidth="65.0" text="Duração" />
                     <TableColumn fx:id="colCategoria" prefWidth="90.0" text="Categoria" />
                     <TableColumn fx:id="colFormato" prefWidth="70.0" text="Formato" />
+                    <TableColumn fx:id="colLocalizacao" prefWidth="110.0" text="Localização" />
                     <TableColumn fx:id="colEstado" prefWidth="90.0" text="Estado" />
                 </columns>
             </TableView>

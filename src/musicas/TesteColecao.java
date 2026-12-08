@@ -1,3 +1,14 @@
+/*
+ * Trabalho Pratico de POO 2026/2027 - Tema: As minhas musicas
+ * Grupo G06 
+ *
+ * Elementos do grupo:
+ *   - Tomás Leal 53733
+ *   - Gonçalo Simoes 52091
+ *   - José Baltazar 53590 
+ *   - Tomás Santos 54577 
+ */
+
 package musicas;
 
 import java.time.LocalDate;

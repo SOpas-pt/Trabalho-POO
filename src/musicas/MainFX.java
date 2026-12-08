@@ -1,3 +1,19 @@
+/*
+ * Trabalho Pratico de POO 2026/2027 - Tema: As minhas musicas
+ * Grupo G06 
+ *
+ * Elementos do grupo:
+ *   - Tomás Leal 53733
+ *   - Gonçalo Simoes 52091
+ *   - José Baltazar 53590 
+ *   - Tomás Santos 54577 
+ *
+ * Como correr:
+ *   - MainFX: versao com interface grafica (JavaFX). Precisa do JavaFX SDK e dos
+ *     VM arguments: --module-path "CAMINHO/javafx-sdk/lib" --add-modules javafx.controls,javafx.fxml
+ *   - MainTexto: versao em texto (menu na consola), nao precisa de JavaFX.
+ */
+
 package musicas;
 
 import java.io.IOException;
@@ -9,16 +25,6 @@ import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.stage.Stage;
 
-/*
- * Trabalho Pratico de POO 2026/2027 - Tema: As minhas musicas
- * Grupo G06 
- *
- * Elementos do grupo:
- *   - Tomás Leal 53733
- *   - Gonçalo Simoes 52091
- *   - José Baltazar 53590 
- *   - Tomás Santos 54577 
- */
 public class MainFX extends Application {
 
     // a colecao e partilhada por todas as janelas

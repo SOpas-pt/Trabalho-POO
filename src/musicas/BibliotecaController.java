@@ -41,6 +41,8 @@ public class BibliotecaController implements Initializable {
     @FXML
     private TableColumn<Musica, String> colFormato;
     @FXML
+    private TableColumn<Musica, String> colLocalizacao;
+    @FXML
     private TableColumn<Musica, String> colEstado;
     @FXML
     private TextField pesquisaField;
@@ -55,6 +57,7 @@ public class BibliotecaController implements Initializable {
         colDuracao.setCellValueFactory(new PropertyValueFactory<Musica, String>("duracaoFormatada"));
         colCategoria.setCellValueFactory(new PropertyValueFactory<Musica, String>("categoria"));
         colFormato.setCellValueFactory(new PropertyValueFactory<Musica, String>("formato"));
+        colLocalizacao.setCellValueFactory(new PropertyValueFactory<Musica, String>("localizacao"));
         colEstado.setCellValueFactory(new PropertyValueFactory<Musica, String>("estado"));
         atualizar();
     }

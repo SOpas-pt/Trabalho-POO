@@ -123,7 +123,7 @@ public class EstatisticasController implements Initializable {
         formatosChart.getData().clear();
         XYChart.Series<String, Number> serie = new XYChart.Series<String, Number>();
         serie.setName("Musicas");
-        String[] formatos = { "CD", "Digital", "Musica" };
+        String[] formatos = { "CD", "Digital" };
         for (int i = 0; i < formatos.length; i++) {
             int n = 0;
             for (int j = 0; j < lista.size(); j++) {

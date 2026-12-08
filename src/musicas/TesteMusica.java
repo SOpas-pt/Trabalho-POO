@@ -1,3 +1,14 @@
+/*
+ * Trabalho Pratico de POO 2026/2027 - Tema: As minhas musicas
+ * Grupo G06 
+ *
+ * Elementos do grupo:
+ *   - Tomás Leal 53733
+ *   - Gonçalo Simoes 52091
+ *   - José Baltazar 53590 
+ *   - Tomás Santos 54577 
+ */
+
 package musicas;
 
 import java.time.LocalDate;
@@ -13,7 +24,7 @@ public class TesteMusica {
                 "Rock", "Prateleira 2", LocalDate.of(2024, 5, 1), "EMI");
         MusicaDigital dig = new MusicaDigital("Blinding Lights", "The Weeknd", "After Hours", 200,
                 "Pop", "Pasta Musica", LocalDate.now(), "mp3");
-        Musica m = new Musica();
+        MusicaCD m = new MusicaCD(); // construtor sem parametros
 
         System.out.println(cd);
         System.out.println(dig);

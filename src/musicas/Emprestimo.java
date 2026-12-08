@@ -15,7 +15,7 @@ public class Emprestimo implements Serializable {
 
     // construtores
     public Emprestimo() {
-        musica = new Musica();
+        musica = null;
         pessoa = new Pessoa();
         dataEmprestimo = LocalDate.now();
         dataPrevista = LocalDate.now();

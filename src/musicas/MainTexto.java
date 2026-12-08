@@ -1,10 +1,3 @@
-package musicas;
-
-import java.time.LocalDate;
-import java.time.format.DateTimeParseException;
-import java.util.ArrayList;
-import java.util.Scanner;
-
 /*
  * Trabalho Pratico de POO 2026/2027 - Tema: As minhas musicas
  * Grupo G06 
@@ -15,6 +8,14 @@ import java.util.Scanner;
  *   - José Baltazar 53590 
  *   - Tomás Santos 54577 
  */
+
+package musicas;
+
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
+import java.util.ArrayList;
+import java.util.Scanner;
+
 public class MainTexto {
 
     private static Scanner sc = new Scanner(System.in);

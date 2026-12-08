@@ -85,9 +85,15 @@ public class Colecao implements Serializable {
     public ArrayList<String> getCategorias() {
         ArrayList<String> categorias = new ArrayList<String>();
         for (int i = 0; i < musicas.size(); i++) {
-            Musica m = musicas.get(i);
-            if (!m.getCategoria().equals("") && !categorias.contains(m.getCategoria())) {
-                categorias.add(m.getCategoria());
+            String c = musicas.get(i).getCategoria();
+            boolean existe = false;
+            for (int j = 0; j < categorias.size(); j++) {
+                if (categorias.get(j).equalsIgnoreCase(c)) {
+                    existe = true;
+                }
+            }
+            if (!c.equals("") && !existe) {
+                categorias.add(c);
             }
         }
         return categorias;

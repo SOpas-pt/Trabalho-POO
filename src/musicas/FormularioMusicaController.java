@@ -2,6 +2,7 @@ package musicas;
 
 import java.net.URL;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.ResourceBundle;
 
 import javafx.fxml.FXML;
@@ -88,6 +89,23 @@ public class FormularioMusicaController implements Initializable {
         }
     }
 
+    // coloca os dados do formulario numa musica
+    private void preencher(Musica m, String titulo, String artista, String album, int duracao,
+            String categoria, String localizacao, LocalDate data, String extra) {
+        m.setTitulo(titulo);
+        m.setArtista(artista);
+        m.setAlbum(album);
+        m.setDuracao(duracao);
+        m.setCategoria(categoria);
+        m.setLocalizacao(localizacao);
+        m.setDataAquisicao(data);
+        if (m instanceof MusicaCD) {
+            ((MusicaCD) m).setEditora(extra);
+        } else if (m instanceof MusicaDigital) {
+            ((MusicaDigital) m).setFormatoFicheiro(extra);
+        }
+    }
+
     @FXML
     private void guardar() {
         String titulo = tituloField.getText().trim();
@@ -124,18 +142,18 @@ public class FormularioMusicaController implements Initializable {
                 return;
             }
         } else {
-            musica.setTitulo(titulo);
-            musica.setArtista(artista);
-            musica.setAlbum(album);
-            musica.setDuracao(duracao);
-            musica.setCategoria(categoria);
-            musica.setLocalizacao(localizacao);
-            musica.setDataAquisicao(data);
-            if (musica instanceof MusicaCD) {
-                ((MusicaCD) musica).setEditora(extra);
-            } else if (musica instanceof MusicaDigital) {
-                ((MusicaDigital) musica).setFormatoFicheiro(extra);
+            // antes de alterar, ver se a musica editada nao fica igual a outra
+            Musica teste = (Musica) musica.clone();
+            preencher(teste, titulo, artista, album, duracao, categoria, localizacao, data, extra);
+            ArrayList<Musica> todas = MainFX.colecao.getMusicas();
+            for (int i = 0; i < todas.size(); i++) {
+                if (todas.get(i) != musica && todas.get(i).equals(teste)) {
+                    MainFX.mostrarAlerta(Alert.AlertType.WARNING, "Música repetida",
+                            "Já existe outra música igual a esta na coleção.");
+                    return;
+                }
             }
+            preencher(musica, titulo, artista, album, duracao, categoria, localizacao, data, extra);
         }
         MainFX.guardar();
         fecharJanela();
