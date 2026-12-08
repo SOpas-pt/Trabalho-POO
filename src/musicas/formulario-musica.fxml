@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/23.0.1"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="musicas.FormularioMusicaController"
+      alignment="CENTER"
+      spacing="12"
+      prefWidth="500"
+      prefHeight="620"
+      style="-fx-background-color: #181827;">
+
+    <padding>
+        <Insets top="25" right="40" bottom="25" left="40" />
+    </padding>
+
+    <Label fx:id="tituloLabel" text="Adicionar música"
+           style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: white;" />
+
+    <Label text="Formato" style="-fx-text-fill: white;" />
+    <ComboBox fx:id="formatoCombo" maxWidth="Infinity" onAction="#mudouFormato" />
+
+    <TextField fx:id="tituloField" promptText="Nome da música" />
+    <TextField fx:id="artistaField" promptText="Artista" />
+    <TextField fx:id="albumField" promptText="Álbum" />
+    <TextField fx:id="duracaoField" promptText="Duração (ex: 03:45)" />
+    <TextField fx:id="categoriaField" promptText="Categoria (ex: Rock, Pop, Fado)" />
+    <TextField fx:id="localizacaoField" promptText="Localização (ex: Estante 1, pasta Música)" />
+
+    <Label text="Data de aquisição" style="-fx-text-fill: white;" />
+    <DatePicker fx:id="dataPicker" maxWidth="Infinity" />
+
+    <Label fx:id="extraLabel" text="Editora" style="-fx-text-fill: white;" />
+    <TextField fx:id="extraField" />
+
+    <HBox alignment="CENTER" spacing="15">
+        <Button text="Guardar" prefWidth="120" onAction="#guardar"
+                style="-fx-background-color: #d6ad60; -fx-text-fill: white;" />
+
+        <Button fx:id="cancelarButton" text="Cancelar" prefWidth="120" onAction="#cancelar" />
+    </HBox>
+
+</VBox>

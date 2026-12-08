@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="650.0" prefWidth="1000.0"
+            xmlns="http://javafx.com/javafx/23.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="musicas.EmprestimosController">
+
+    <left>
+        <VBox prefWidth="220.0" spacing="18.0" style="-fx-background-color: #181827;">
+            <padding>
+                <Insets left="15" right="15" top="20" />
+            </padding>
+
+            <Label text="♫ MyMusic" textFill="white">
+                <font>
+                    <Font name="System Bold" size="22.0" />
+                </font>
+            </Label>
+
+            <Button fx:id="voltarButton" prefHeight="38.0" prefWidth="190.0" text="♫  As minhas músicas"
+                    onAction="#voltar" />
+
+            <Button prefHeight="38.0" prefWidth="190.0" text="⇄  Empréstimos"
+                    style="-fx-background-color: #d6ad60; -fx-text-fill: white;" />
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="20.0">
+            <padding>
+                <Insets bottom="30" left="30" right="30" top="30" />
+            </padding>
+
+            <Label text="Gestão de empréstimos">
+                <font>
+                    <Font name="System Bold" size="28.0" />
+                </font>
+            </Label>
+
+            <Label text="Músicas emprestadas a amigos e conhecidos">
+                <font>
+                    <Font size="14.0" />
+                </font>
+            </Label>
+
+            <TableView fx:id="tabela" prefHeight="400.0" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colMusica" prefWidth="170.0" text="Música" />
+                    <TableColumn fx:id="colPessoa" prefWidth="130.0" text="Pessoa" />
+                    <TableColumn fx:id="colDataEmprestimo" prefWidth="120.0" text="Emprestada em" />
+                    <TableColumn fx:id="colDataPrevista" prefWidth="120.0" text="Devolver até" />
+                    <TableColumn fx:id="colDataDevolucao" prefWidth="120.0" text="Devolvida em" />
+                    <TableColumn fx:id="colEstado" prefWidth="90.0" text="Estado" />
+                </columns>
+            </TableView>
+
+            <HBox spacing="15">
+                <Button prefHeight="38" prefWidth="180" text="+ Registar empréstimo"
+                        onAction="#abrirFormularioEmprestimo"
+                        style="-fx-background-color: #d6ad60; -fx-text-fill: white;" />
+
+                <Button prefHeight="38" prefWidth="180" text="Registar devolução"
+                        onAction="#registarDevolucao" />
+            </HBox>
+        </VBox>
+    </center>
+
+</BorderPane>

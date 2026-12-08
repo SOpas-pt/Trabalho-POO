@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="650.0" prefWidth="1000.0"
+            xmlns="http://javafx.com/javafx/23.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="musicas.BibliotecaController">
+
+    <left>
+        <VBox prefWidth="220.0" spacing="18.0" style="-fx-background-color: #181827;">
+            <padding>
+                <Insets left="15" right="15" top="20" />
+            </padding>
+
+            <Label text="♫ MyMusic" textFill="white">
+                <font>
+                    <Font name="System Bold" size="22.0" />
+                </font>
+            </Label>
+
+            <Button prefHeight="38.0" prefWidth="190.0" text="♫  As minhas músicas"
+                    style="-fx-background-color: #d6ad60; -fx-text-fill: white;" />
+
+            <Button prefHeight="38.0" prefWidth="190.0" text="⇄  Empréstimos"
+                    onAction="#abrirEmprestimos" />
+
+            <Button prefHeight="38.0" prefWidth="190.0" text="☺  Amigos"
+                    onAction="#abrirAmigos" />
+
+            <Button prefHeight="38.0" prefWidth="190.0" text="▤  Estatísticas"
+                    onAction="#abrirEstatisticas" />
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="20.0">
+            <padding>
+                <Insets bottom="25.0" left="25.0" right="25.0" top="25.0" />
+            </padding>
+
+            <Label text="A tua biblioteca">
+                <font>
+                    <Font name="System Bold" size="28.0" />
+                </font>
+            </Label>
+
+            <HBox spacing="10.0">
+                <TextField fx:id="pesquisaField" prefHeight="30.0" prefWidth="380.0"
+                           promptText="Pesquisar músicas, artistas ou álbuns..."
+                           onAction="#pesquisar" />
+
+                <ComboBox fx:id="categoriaCombo" prefHeight="30.0" prefWidth="180.0" />
+
+                <Button text="Pesquisar" prefHeight="30.0" prefWidth="110.0"
+                        onAction="#pesquisar" />
+            </HBox>
+
+            <Label text="As tuas músicas">
+                <font>
+                    <Font name="System Bold" size="22.0" />
+                </font>
+            </Label>
+
+            <TableView fx:id="tabela" prefHeight="400.0" prefWidth="700.0" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colTitulo" prefWidth="200.0" text="Música" />
+                    <TableColumn fx:id="colArtista" prefWidth="140.0" text="Artista" />
+                    <TableColumn fx:id="colAlbum" prefWidth="130.0" text="Álbum" />
+                    <TableColumn fx:id="colDuracao" prefWidth="65.0" text="Duração" />
+                    <TableColumn fx:id="colCategoria" prefWidth="90.0" text="Categoria" />
+                    <TableColumn fx:id="colFormato" prefWidth="70.0" text="Formato" />
+                    <TableColumn fx:id="colEstado" prefWidth="90.0" text="Estado" />
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox spacing="15.0">
+            <padding>
+                <Insets bottom="10.0" left="240.0" right="10.0" top="10.0" />
+            </padding>
+
+            <Button text="+ Adicionar música" prefHeight="38.0" prefWidth="160.0"
+                    onAction="#abrirFormularioAdicionar"
+                    style="-fx-background-color: #d6ad60; -fx-text-fill: white;" />
+
+            <Button text="✎ Editar música" prefHeight="38.0" prefWidth="160.0"
+                    onAction="#abrirFormularioEditar" />
+
+            <Button text="✖ Eliminar música" prefHeight="38.0" prefWidth="160.0"
+                    onAction="#eliminarMusica" />
+
+            <Button text="⚠ Desaparecida / Encontrada" prefHeight="38.0" prefWidth="210.0"
+                    onAction="#alterarDesaparecida" />
+        </HBox>
+    </bottom>
+
+</BorderPane>
