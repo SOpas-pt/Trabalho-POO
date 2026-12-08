@@ -67,12 +67,11 @@ public class Colecao implements Serializable {
     // musicas cujo titulo, artista ou album contem o texto (sem distinguir maiusculas)
     public ArrayList<Musica> pesquisar(String texto) {
         ArrayList<Musica> resultado = new ArrayList<Musica>();
-        String t = texto.toLowerCase();
         for (int i = 0; i < musicas.size(); i++) {
             Musica m = musicas.get(i);
-            if (m.getTitulo().toLowerCase().contains(t)
-                    || m.getArtista().toLowerCase().contains(t)
-                    || m.getAlbum().toLowerCase().contains(t)) {
+            if (Auxiliar.contem(m.getTitulo(), texto)
+                    || Auxiliar.contem(m.getArtista(), texto)
+                    || Auxiliar.contem(m.getAlbum(), texto)) {
                 resultado.add(m);
             }
         }
@@ -88,7 +87,7 @@ public class Colecao implements Serializable {
             String c = musicas.get(i).getCategoria();
             boolean existe = false;
             for (int j = 0; j < categorias.size(); j++) {
-                if (categorias.get(j).equalsIgnoreCase(c)) {
+                if (Auxiliar.iguaisSemMaiusculas(categorias.get(j), c)) {
                     existe = true;
                 }
             }
@@ -103,7 +102,7 @@ public class Colecao implements Serializable {
         ArrayList<Musica> resultado = new ArrayList<Musica>();
         for (int i = 0; i < musicas.size(); i++) {
             Musica m = musicas.get(i);
-            if (m.getCategoria().equalsIgnoreCase(categoria)) {
+            if (Auxiliar.iguaisSemMaiusculas(m.getCategoria(), categoria)) {
                 resultado.add(m);
             }
         }
@@ -115,13 +114,13 @@ public class Colecao implements Serializable {
     // musicas adquiridas entre duas datas (inclusive)
     public ArrayList<Musica> listarAdquiridasEntre(LocalDate inicio, LocalDate fim)
             throws DataInvalidaException {
-        if (fim.isBefore(inicio)) {
+        if (Auxiliar.antes(fim, inicio)) {
             throw new DataInvalidaException("A data final e anterior a data inicial");
         }
         ArrayList<Musica> resultado = new ArrayList<Musica>();
         for (int i = 0; i < musicas.size(); i++) {
             Musica m = musicas.get(i);
-            if (!m.getDataAquisicao().isBefore(inicio) && !m.getDataAquisicao().isAfter(fim)) {
+            if (!Auxiliar.antes(m.getDataAquisicao(), inicio) && !Auxiliar.antes(fim, m.getDataAquisicao())) {
                 resultado.add(m);
             }
         }
@@ -173,7 +172,7 @@ public class Colecao implements Serializable {
         if (m.isEmprestada()) {
             throw new MusicaJaEmprestadaException();
         }
-        if (dataPrevista.isBefore(dataEmprestimo)) {
+        if (Auxiliar.antes(dataPrevista, dataEmprestimo)) {
             throw new DataInvalidaException(
                     "A data de devolucao nao pode ser anterior a data do emprestimo");
         }
@@ -191,7 +190,7 @@ public class Colecao implements Serializable {
         if (e == null) {
             throw new EmprestimoNaoExisteException();
         }
-        if (data.isBefore(e.getDataEmprestimo())) {
+        if (Auxiliar.antes(data, e.getDataEmprestimo())) {
             throw new DataInvalidaException(
                     "A data de devolucao e anterior a data do emprestimo");
         }

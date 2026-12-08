@@ -123,9 +123,6 @@ public abstract class Musica implements Serializable {
     // formato da musica; cada subclasse diz qual e o seu
     public abstract String getFormato();
 
-    // cada subclasse sabe fazer a sua copia
-    public abstract Object clone();
-
     // estado atual da musica (usado na interface grafica)
     public String getEstado() {
         String estado = "Disponivel";

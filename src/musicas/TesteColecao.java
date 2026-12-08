@@ -34,7 +34,7 @@ public class TesteColecao {
             colecao.adicionarMusica(m2);
             colecao.adicionarMusica(m3);
             System.out.println("Musicas na colecao: " + colecao.numeroMusicas());
-            colecao.adicionarMusica((Musica) m1.clone()); // repetida
+            colecao.adicionarMusica((MusicaCD) ((MusicaCD) m1).clone()); // repetida
         } catch (MusicaJaExisteException e) {
             System.out.println("Excecao esperada: " + e.getMessage());
         }

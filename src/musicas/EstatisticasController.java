@@ -110,7 +110,7 @@ public class EstatisticasController implements Initializable {
         for (int i = 0; i < categorias.size(); i++) {
             int n = 0;
             for (int j = 0; j < lista.size(); j++) {
-                if (lista.get(j).getCategoria().equalsIgnoreCase(categorias.get(i))) {
+                if (Auxiliar.iguaisSemMaiusculas(lista.get(j).getCategoria(), categorias.get(i))) {
                     n++;
                 }
             }

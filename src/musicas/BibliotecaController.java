@@ -84,7 +84,7 @@ public class BibliotecaController implements Initializable {
             ArrayList<Musica> filtradas = new ArrayList<Musica>();
             for (int i = 0; i < lista.size(); i++) {
                 Musica m = lista.get(i);
-                if (m.getCategoria().equalsIgnoreCase(categoria)) {
+                if (Auxiliar.iguaisSemMaiusculas(m.getCategoria(), categoria)) {
                     filtradas.add(m);
                 }
             }

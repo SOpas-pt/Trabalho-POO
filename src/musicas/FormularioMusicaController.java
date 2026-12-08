@@ -143,7 +143,12 @@ public class FormularioMusicaController implements Initializable {
             }
         } else {
             // antes de alterar, ver se a musica editada nao fica igual a outra
-            Musica teste = (Musica) musica.clone();
+            Musica teste;
+            if (musica instanceof MusicaCD) {
+                teste = new MusicaCD();
+            } else {
+                teste = new MusicaDigital();
+            }
             preencher(teste, titulo, artista, album, duracao, categoria, localizacao, data, extra);
             ArrayList<Musica> todas = MainFX.colecao.getMusicas();
             for (int i = 0; i < todas.size(); i++) {
@@ -162,11 +167,11 @@ public class FormularioMusicaController implements Initializable {
     // converte "mm:ss" em segundos; devolve -1 se estiver mal escrito
     private int lerDuracao(String texto) {
         int segundos = -1;
-        String[] partes = texto.split(":");
-        if (partes.length == 2) {
+        int pos = texto.indexOf(":");
+        if (pos > 0) {
             try {
-                int min = Integer.parseInt(partes[0].trim());
-                int seg = Integer.parseInt(partes[1].trim());
+                int min = Integer.parseInt(texto.substring(0, pos).trim());
+                int seg = Integer.parseInt(texto.substring(pos + 1).trim());
                 if (min >= 0 && seg >= 0 && seg < 60) {
                     segundos = min * 60 + seg;
                 }

@@ -12,13 +12,11 @@
 package musicas;
 
 import java.time.LocalDate;
-import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
-import java.util.Scanner;
+
+import myinputs.Ler;
 
 public class MainTexto {
-
-    private static Scanner sc = new Scanner(System.in);
 
     public static void main(String[] args) {
         Colecao colecao = new Colecao();
@@ -90,7 +88,7 @@ public class MainTexto {
 
     private static String lerTexto(String pergunta) {
         System.out.print(pergunta);
-        return sc.nextLine().trim();
+        return Ler.umaString().trim();
     }
 
     private static int lerInt(String pergunta) {
@@ -103,13 +101,17 @@ public class MainTexto {
         return n;
     }
 
-    // pede uma data no formato aaaa-mm-dd; devolve null se estiver mal escrita
+    // pede o ano, o mes e o dia; devolve null se a data nao existir
     private static LocalDate lerData(String pergunta) {
         LocalDate data = null;
+        System.out.println(pergunta + ":");
+        int ano = lerInt("  Ano: ");
+        int mes = lerInt("  Mes: ");
+        int dia = lerInt("  Dia: ");
         try {
-            data = LocalDate.parse(lerTexto(pergunta + " (aaaa-mm-dd): "));
-        } catch (DateTimeParseException e) {
-            System.out.println("Data mal escrita.");
+            data = LocalDate.of(ano, mes, dia);
+        } catch (Exception e) {
+            System.out.println("Data invalida.");
         }
         return data;
     }

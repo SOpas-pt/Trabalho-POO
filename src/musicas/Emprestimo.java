@@ -53,7 +53,7 @@ public class Emprestimo implements Serializable {
 
     // ainda nao foi devolvida e ja passou a data prevista
     public boolean isAtrasado() {
-        return !devolvido && LocalDate.now().isAfter(dataPrevista);
+        return !devolvido && Auxiliar.antes(dataPrevista, LocalDate.now());
     }
 
     // titulo da musica (usado na interface grafica)
@@ -100,7 +100,14 @@ public class Emprestimo implements Serializable {
     }
 
     public Object clone() {
-        Emprestimo copia = new Emprestimo((Musica) this.musica.clone(), (Pessoa) this.pessoa.clone(),
+        // cada subclasse de Musica tem o seu clone (T06: instanceof e cast)
+        Musica copiaMusica = null;
+        if (this.musica instanceof MusicaCD) {
+            copiaMusica = (MusicaCD) ((MusicaCD) this.musica).clone();
+        } else if (this.musica instanceof MusicaDigital) {
+            copiaMusica = (MusicaDigital) ((MusicaDigital) this.musica).clone();
+        }
+        Emprestimo copia = new Emprestimo(copiaMusica, (Pessoa) this.pessoa.clone(),
                 this.dataEmprestimo, this.dataPrevista);
         if (this.devolvido) {
             copia.devolver(this.dataDevolucao);
